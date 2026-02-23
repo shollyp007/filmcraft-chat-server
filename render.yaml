@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: filmcraft-chat-server
+    runtime: node
+    buildCommand: npm install
+    startCommand: node index.js
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
