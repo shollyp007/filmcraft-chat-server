@@ -40,7 +40,7 @@ function storeMessage(roomId, message) {
 }
 
 function broadcastPresence(projectId) {
-  const users = Array.from(presence.get(projectId) ?? []);
+  const users = Array.from(presence.get(projectId)?.values() ?? []);
   io.to(`project:${projectId}`).emit('presence', users);
 }
 
