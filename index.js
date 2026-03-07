@@ -57,7 +57,7 @@ io.on('connection', (socket) => {
 
     // Track presence per project
     if (!presence.has(projectId)) presence.set(projectId, new Map());
-    presence.get(projectId).set(userId, { userId, name, role, department });
+    presence.get(projectId).set(userId, { id: userId, name, role, department });
 
     // Subscribe to project-wide events (presence, etc.)
     socket.join(`project:${projectId}`);
